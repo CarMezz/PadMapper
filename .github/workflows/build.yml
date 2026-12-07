@@ -34,7 +34,18 @@ jobs:
       - name: Copy APK
         run: cp PadMapper/app/build/outputs/apk/debug/app-debug.apk PadMapper.apk
 
+      - name: Save APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PadMapper-apk
+          path: PadMapper.apk
+
       - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest PadMapper.apk --title "Latest build" --notes "Auto build" --repo "$GITHUB_REPOSITORY"     - name: Publish to Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
