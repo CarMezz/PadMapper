@@ -41,13 +41,7 @@ jobs:
           path: PadMapper.apk
 
       - name: Publish to Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
-          gh release create latest PadMapper.apk --title "Latest build" --notes "Auto build" --repo "$GITHUB_REPOSITORY"     - name: Publish to Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
+          export GH_TOKEN=${{ github.token }}
           gh release delete latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
           gh release create latest PadMapper.apk --title "Latest build" --notes "Auto build" --repo "$GITHUB_REPOSITORY"
