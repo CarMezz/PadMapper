@@ -31,16 +31,11 @@ jobs:
         run: gradle assembleDebug --stacktrace
 
       - name: Copy APK
-        working-directory: PadMapper
-        run: cp app/build/outputs/apk/debug/app-debug.apk ../PadMapper.apk
+        run: cp PadMapper/app/build/outputs/apk/debug/app-debug.apk PadMapper.apk
 
       - name: Publish to Releases
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Latest build
-          files: PadMapper.apk         name: Latest build
-          files: PadMapper/app/build/outputs/apk/debug/app-debug.apk       with:
-          tag_name: latest
-          name: Latest build
-          files: PadMapper/app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest PadMapper.apk --title "Latest build" --notes "Auto build" --repo "$GITHUB_REPOSITORY"
