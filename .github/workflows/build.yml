@@ -28,7 +28,8 @@ jobs:
 
       - name: Build APK
         working-directory: PadMapper
-        run: gradle assembleDebug --stacktrace
+        run: |
+          gradle assembleDebug --console=plain > build.log 2>&1 || (grep -v "^\s*at " build.log | tail -n 60; exit 1)
 
       - name: Copy APK
         run: cp PadMapper/app/build/outputs/apk/debug/app-debug.apk PadMapper.apk
